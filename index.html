@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#321c2a">
+<title>A Little Piece of Memory</title>
+<style>
+:root{
+  --wine:#321c2a; --wine2:#512b40; --pink:#e9b9c8;
+  --cream:#fff8f5; --gold:#d9b477; --muted:#d9c4cc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:radial-gradient(ellipse at 50% 15%,#754157 0%,#432536 42%,#21151e 100%);
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+#petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petal{
+  position:absolute;top:-35px;width:13px;height:20px;
+  background:linear-gradient(145deg,#ffe4eb,#d887a2);
+  border-radius:80% 10% 80% 10%;opacity:.65;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg)}}
+main{position:relative;z-index:1}
+section{
+  min-height:100svh;padding:76px 22px 54px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;position:relative;
+}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(40px,11vw,76px);font-weight:normal;line-height:1.04;margin:20px 0 14px}
+h2{font-size:clamp(30px,8vw,48px);font-weight:normal;margin:12px 0 18px}
+p{max-width:560px;color:var(--muted);font:15px/1.8 Arial,sans-serif}
+.script{font-style:italic;color:#f2cbd7}
+.primary,.secondary{
+  border:1px solid var(--gold);border-radius:999px;padding:14px 25px;
+  background:linear-gradient(120deg,#f2d39d,#c18c52);color:#3c2530;
+  margin-top:24px;box-shadow:0 10px 30px #160d1644;
+  transition:transform .25s,box-shadow .25s;
+}
+.primary:hover,.secondary:hover{transform:translateY(-3px);box-shadow:0 14px 35px #160d1677}
+.secondary{background:#ffffff12;color:var(--cream);border-color:#eac9d477}
+.scroll-note{position:absolute;bottom:24px;font:10px Arial,sans-serif;letter-spacing:3px;color:#d8bac7}
+.photo-stage{width:min(82vw,350px);height:430px;perspective:1100px;margin:20px auto}
+.photo-frame{
+  position:relative;width:100%;height:100%;padding:13px 13px 58px;
+  background:linear-gradient(145deg,#fffdf9,#e8d9d6);
+  border:1px solid #fff9;border-radius:8px;
+  box-shadow:0 28px 65px #100a1688, inset 0 0 0 1px #fff;
+  transform:rotateY(-9deg) rotateX(4deg) rotateZ(-2deg);
+  transition:transform .2s ease-out;transform-style:preserve-3d;
+}
+.photo-frame:before{
+  content:"";position:absolute;inset:7px;border:1px solid #c8aab2;
+  pointer-events:none;
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block;background:#e8dce0}
+.photo-caption{position:absolute;bottom:17px;left:0;right:0;color:#77505e;font:italic 16px Georgia}
+.photo-glow{
+  position:absolute;inset:-25px;z-index:-1;border-radius:30%;
+  background:#e9a9c533;filter:blur(35px);
+}
+.upload-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:15px 0}
+.upload-label{
+  border:1px solid #eac9d477;border-radius:999px;padding:11px 15px;
+  background:#ffffff12;color:#fff;font:12px Arial,sans-serif;cursor:pointer
+}
+.upload-label input{display:none}
+.note-card{
+  max-width:520px;width:100%;padding:28px 22px;
+  border:1px solid #f2d4df55;border-radius:18px;
+  background:linear-gradient(145deg,#ffffff18,#ffffff08);
+  box-shadow:0 20px 60px #120a1644;backdrop-filter:blur(12px);
+}
+.message{min-height:100px;color:#fff0f4;font:italic 19px/1.8 Georgia,serif}
+.secret{display:none;margin-top:18px;padding-top:18px;border-top:1px solid #ffffff22}
+.secret.show{display:block;animation:reveal .8s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{padding:35px 20px 55px;text-align:center;color:#cdb2bf;font:11px Arial,sans-serif;letter-spacing:1px}
+.music-control{
+  position:fixed;right:15px;top:15px;z-index:5;border:1px solid #ffffff55;
+  border-radius:999px;padding:10px 14px;background:#291923cc;color:white;
+  font:12px Arial,sans-serif;backdrop-filter:blur(10px)
+}
+@media(max-width:420px){.photo-stage{height:390px;width:min(84vw,320px)}section{padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<button class="music-control" id="musicBtn" type="button">♫ Music: off</button>
+<audio id="music" loop></audio>
+<main>
+<section id="home">
+  <div class="eyebrow">A small collection of moments</div>
+  <h1>A Little Piece<br><span class="script">of Memory</span></h1>
+  <p>Some moments pass, but the feelings they leave behind can stay with us.</p>
+  <button class="primary" id="openBtn">Open our memories ✦</button>
+  <div class="scroll-note">A STORY MADE OF LITTLE MOMENTS ↓</div>
+</section>
+
+<section id="photo">
+  <div class="eyebrow">A moment to remember</div>
+  <h2 class="script">The Photograph</h2>
+  <div class="photo-stage" id="photoStage">
+    <div class="photo-glow"></div>
+    <div class="photo-frame" id="photoFrame">
+      <img id="portrait" alt="Foto kenangan" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23e8cbd5'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%23794c60' font-size='30'%3EYour photo here%3C/text%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' fill='%23794c60' font-size='18'%3EChoose a picture below%3C/text%3E%3C/svg%3E">
+      <div class="photo-caption" id="photoCaption">A moment worth keeping ♡</div>
+    </div>
+  </div>
+  <div class="upload-row">
+    <label class="upload-label">Choose photo
+      <input type="file" id="photoInput" accept="image/*">
+    </label>
+    <label class="upload-label">Choose music
+      <input type="file" id="musicInput" accept="audio/*">
+    </label>
+  </div>
+  <p>Choose a photo from your phone. Move your phone gently or swipe over the frame to explore its 3D effect.</p>
+  <button class="secondary" id="toMessage">Continue to the message ↓</button>
+</section>
+
+<section id="messageSection">
+  <div class="eyebrow">Words from the heart</div>
+  <h2 class="script">A Message For You</h2>
+  <div class="note-card">
+    <div class="message" id="typedMessage"></div>
+    <button class="secondary" id="secretBtn">Open a little surprise ✧</button>
+    <div class="secret" id="secretMessage">
+      <div class="script" style="font-size:23px">Thank you for being part of this story.</div>
+      <p>Whatever tomorrow brings, this little collection will always hold a place for these moments.</p>
+    </div>
+  </div>
+  <button class="secondary" id="restartBtn">Read it again ↺</button>
+</section>
+</main>
+<footer>MADE WITH CARE · A LITTLE PIECE OF MEMORY</footer>
+<script>
+const petals = document.getElementById('petals');
+for(let i=0;i<18;i++){
+  const p=document.createElement('span');p.className='petal';
+  p.style.left=(Math.random()*100)+'%';
+  p.style.animationDuration=(9+Math.random()*12)+'s';
+  p.style.animationDelay=(-Math.random()*18)+'s';
+  p.style.setProperty('--drift',(Math.random()*160-80)+'px');
+  p.style.opacity=(.25+Math.random()*.5);
+  petals.appendChild(p);
+}
+document.getElementById('openBtn').addEventListener('click',()=>document.getElementById('photo').scrollIntoView({behavior:'smooth'}));
+document.getElementById('toMessage').addEventListener('click',()=>document.getElementById('messageSection').scrollIntoView({behavior:'smooth'}));
+document.getElementById('photoInput').addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  const url=URL.createObjectURL(file);
+  document.getElementById('portrait').src=url;
+});
+const frame=document.getElementById('photoFrame');
+const stage=document.getElementById('photoStage');
+function tilt(x,y){
+  const r=stage.getBoundingClientRect();
+  const px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;
+  frame.style.transform=`rotateY(${px*22}deg) rotateX(${-py*18}deg) rotateZ(-1deg) translateY(-4px)`;
+}
+stage.addEventListener('pointermove',e=>tilt(e.clientX,e.clientY));
+stage.addEventListener('pointerleave',()=>frame.style.transform='rotateY(-9deg) rotateX(4deg) rotateZ(-2deg)');
+const message="Terima kasih sudah menjadi bagian dari cerita ini. Ada momen-momen sederhana yang mungkin terlihat biasa, tetapi ternyata menyimpan arti yang istimewa. Semoga kenangan ini selalu mengingatkan kita pada hal-hal baik yang pernah terjadi.";
+let typingTimer;
+function typeMessage(){
+  clearInterval(typingTimer);
+  const el=document.getElementById('typedMessage');el.textContent='';
+  let i=0;typingTimer=setInterval(()=>{
+    el.textContent+=message.charAt(i);i++;
+    if(i>=message.length)clearInterval(typingTimer);
+  },38);
+}
+document.getElementById('secretBtn').addEventListener('click',()=>{
+  document.getElementById('secretMessage').classList.toggle('show');
+});
+document.getElementById('restartBtn').addEventListener('click',typeMessage);
+typeMessage();
+const audio=document.getElementById('music'),musicBtn=document.getElementById('musicBtn');
+document.getElementById('musicInput').addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  audio.src=URL.createObjectURL(file);musicBtn.textContent='♫ Play music';
+});
+musicBtn.addEventListener('click',async()=>{
+  if(!audio.src){alert('Pilih file musik terlebih dahulu.');return;}
+  if(audio.paused){try{await audio.play();musicBtn.textContent='♫ Music: on';}catch(err){alert('Musik belum bisa diputar. Coba pilih file audio lain.');}}
+  else{audio.pause();musicBtn.textContent='♫ Music: off';}
+});
+</script>
+</body>
+</html>
