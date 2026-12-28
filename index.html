@@ -98,7 +98,9 @@ footer{padding:35px 20px 55px;text-align:center;color:#cdb2bf;font:11px Arial,sa
 <body>
 <div id="petals" aria-hidden="true"></div>
 <button class="music-control" id="musicBtn" type="button">♫ Music: off</button>
-<audio id="music" loop></audio>
+<audio id="music" loop preload="auto">
+  <source src="assets/musik.m4a" type="audio/mp4">
+</audio>
 <main>
 <section id="home">
   <div class="eyebrow">A small collection of moments</div>
@@ -114,19 +116,11 @@ footer{padding:35px 20px 55px;text-align:center;color:#cdb2bf;font:11px Arial,sa
   <div class="photo-stage" id="photoStage">
     <div class="photo-glow"></div>
     <div class="photo-frame" id="photoFrame">
-      <img id="portrait" alt="Foto kenangan" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23e8cbd5'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%23794c60' font-size='30'%3EYour photo here%3C/text%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' fill='%23794c60' font-size='18'%3EChoose a picture below%3C/text%3E%3C/svg%3E">
+      <img id="portrait" alt="Foto kenangan" src="assets/foto-kenangan.jpg">
       <div class="photo-caption" id="photoCaption">A moment worth keeping ♡</div>
     </div>
   </div>
-  <div class="upload-row">
-    <label class="upload-label">Choose photo
-      <input type="file" id="photoInput" accept="image/*">
-    </label>
-    <label class="upload-label">Choose music
-      <input type="file" id="musicInput" accept="audio/*">
-    </label>
-  </div>
-  <p>Choose a photo from your phone. Move your phone gently or swipe over the frame to explore its 3D effect.</p>
+  <p>Every picture holds a little piece of a story. Move your phone gently or swipe over the frame to explore its 3D effect.</p>
   <button class="secondary" id="toMessage">Continue to the message ↓</button>
 </section>
 
@@ -158,11 +152,6 @@ for(let i=0;i<18;i++){
 }
 document.getElementById('openBtn').addEventListener('click',()=>document.getElementById('photo').scrollIntoView({behavior:'smooth'}));
 document.getElementById('toMessage').addEventListener('click',()=>document.getElementById('messageSection').scrollIntoView({behavior:'smooth'}));
-document.getElementById('photoInput').addEventListener('change',e=>{
-  const file=e.target.files[0];if(!file)return;
-  const url=URL.createObjectURL(file);
-  document.getElementById('portrait').src=url;
-});
 const frame=document.getElementById('photoFrame');
 const stage=document.getElementById('photoStage');
 function tilt(x,y){
@@ -188,13 +177,8 @@ document.getElementById('secretBtn').addEventListener('click',()=>{
 document.getElementById('restartBtn').addEventListener('click',typeMessage);
 typeMessage();
 const audio=document.getElementById('music'),musicBtn=document.getElementById('musicBtn');
-document.getElementById('musicInput').addEventListener('change',e=>{
-  const file=e.target.files[0];if(!file)return;
-  audio.src=URL.createObjectURL(file);musicBtn.textContent='♫ Play music';
-});
 musicBtn.addEventListener('click',async()=>{
-  if(!audio.src){alert('Pilih file musik terlebih dahulu.');return;}
-  if(audio.paused){try{await audio.play();musicBtn.textContent='♫ Music: on';}catch(err){alert('Musik belum bisa diputar. Coba pilih file audio lain.');}}
+  if(audio.paused){try{await audio.play();musicBtn.textContent='♫ Music: on';}catch(err){alert('Musik belum bisa diputar. Coba tekan tombol musik sekali lagi.');}}
   else{audio.pause();musicBtn.textContent='♫ Music: off';}
 });
 </script>
